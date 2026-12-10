@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mahjong-omega-nine.vercel.app"><b>🀄 Jouer maintenant</b></a>
+  <a href="https://mahjong-carpet.vercel.app/"><b>🀄 Jouer maintenant</b></a>
 </p>
 
 <p align="center">
