@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node scripts/build-vendor.mjs",
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test"
   },
   "license": "ISC",
   "dependencies": {
