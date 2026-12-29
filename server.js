@@ -136,8 +136,13 @@ function serveFile(req, res, root, rel) {
 }
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, 'http://localhost');
-  const p = decodeURIComponent(url.pathname);
+  // Une adresse mal formée (« /% », « // ») vient d'un robot ou d'un attaquant : la refuser, ne pas s'arrêter.
+  let p;
+  try {
+    p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  } catch {
+    return res.writeHead(400).end();
+  }
 
   if (p === '/api/leaderboard' && req.method === 'GET') return sendJSON(res, 200, publicBoard(board));
   if (p === '/health') return sendJSON(res, 200, { ok: true, rooms: rooms.size, waiting: quickQueue.length });
